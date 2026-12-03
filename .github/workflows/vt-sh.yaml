@@ -1,4 +1,7 @@
 name: Analysis
+permissions:
+  actions: write
+  
 on:
   repository_dispatch:
     types: [analysis]
