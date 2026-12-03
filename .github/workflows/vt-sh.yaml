@@ -37,7 +37,7 @@ jobs:
           release_status=$(gh api $subject_url | jq .message)
           if [[ "$release_status" != "null" ]]; then
             echo $release_status
-            gh run cancel ${{ github.run_id }}
+            gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
           fi
           
           HTML_URL="$(gh api $subject_url --jq '.html_url')"
