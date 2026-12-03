@@ -37,11 +37,13 @@ jobs:
           subject_url="${{ github.event.inputs.subject_url || github.event.client_payload.subject_url }}"
           echo "subject_url=$subject_url" >> $GITHUB_ENV
 
-          release_status=$(gh api $subject_url | jq .message)
-          if [[ "$release_status" != "null" ]]; then
-            echo $release_status
-            gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
-          fi
+          # release_status=$(gh api $subject_url | jq .message)
+          # if [[ "$release_status" != "null" ]]; then
+          #   echo $release_status
+          #   gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
+          # fi
+
+          gh api $subject_url 1>&2 || gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
           
           HTML_URL="$(gh api $subject_url --jq '.html_url')"
           REPO_FULL="$(echo "$subject_url" | grep -iPo '^https?://.*\.github\.com/repos?/\K.+?/[^/]+')"
